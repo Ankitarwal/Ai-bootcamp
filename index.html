@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AI Smart Object Interaction Dashboard using Webcam and TensorFlow.js" />
+    <title>Smart Object Interaction Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <!-- Background particles container -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Top Status Bar -->
+    <header class="status-bar glass-panel">
+      <div class="status-left">
+        <h1 class="logo">O.R.I.O.N <span>Core</span></h1>
+      </div>
+      <div class="status-center">
+        <div class="status-item">
+          <span class="status-indicator red" id="webcam-status"></span> <span id="webcam-text">Camera Off</span>
+        </div>
+        <div class="status-item">
+          <span class="status-indicator yellow" id="model-status"></span> <span id="model-text">AI Loading</span>
+        </div>
+        <div class="status-item">
+          <span class="fps" id="fps-counter">0 FPS</span>
+        </div>
+      </div>
+      <div class="status-right controls">
+        <label class="toggle-switch">
+          <input type="checkbox" id="toggle-boxes" checked>
+          <span class="slider"></span>
+          <span class="label-text">Bounding Boxes</span>
+        </label>
+        <button id="toggle-pause" class="btn primary-glow">Pause</button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-content">
+      <!-- Camera Feed Center -->
+      <section class="camera-container">
+        <div class="camera-wrapper glass-panel">
+          <video id="webcam" autoplay playsinline muted></video>
+          <canvas id="overlay-canvas"></canvas>
+          <div id="loading-overlay" class="loading-overlay glass-panel">
+            <div class="spinner"></div>
+            <p>Initializing Neural Network...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Side Panels -->
+      <aside class="interaction-panels">
+        <!-- Detection History / Top 3 -->
+        <div class="panel glass-panel" id="tracker-panel">
+          <h3>Live Tracking</h3>
+          <ul id="detected-list">
+            <li class="empty-list">No high-confidence objects</li>
+          </ul>
+        </div>
+
+        <!-- History Log -->
+        <div class="panel glass-panel" id="history-panel" style="flex: 1; max-height: 250px; display: flex; flex-direction: column;">
+          <h3>Detection History</h3>
+          <div style="overflow-y: auto; flex: 1; padding-right: 5px;" class="custom-scroll">
+            <ul id="history-log-list" style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; color: var(--text-secondary);">
+              <li class="empty-list">System online. Awaiting logging events...</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Action Cards container -->
+        <div id="action-cards" class="action-cards">
+          <!-- Dynamically shown based on objects -->
+          <div class="glass-card hidden" id="card-person">
+            <div class="card-icon pulse-green">👤</div>
+            <div class="card-info">
+              <h4>User Identified</h4>
+              <p>System Activated</p>
+            </div>
+          </div>
+
+          <div class="glass-card hidden danger" id="card-cell-phone">
+            <div class="card-icon pulse-red">📱</div>
+            <div class="card-info">
+              <h4>Distraction Alert</h4>
+              <p>Focus recommended</p>
+            </div>
+          </div>
+
+          <div class="glass-card hidden info" id="card-bottle">
+            <div class="card-icon pulse-blue">💧</div>
+            <div class="card-info">
+              <h4>Hydration Check</h4>
+              <p>Optimal intake registered</p>
+            </div>
+          </div>
+
+          <div class="glass-card hidden neon" id="card-laptop">
+            <div class="card-icon pulse-cyan">💻</div>
+            <div class="card-info">
+              <h4>Coding Mode</h4>
+              <p>Environment Optimized</p>
+            </div>
+          </div>
+
+          <div class="glass-card hidden warning" id="card-book">
+            <div class="card-icon pulse-yellow">📚</div>
+            <div class="card-info">
+              <h4>Study Protocol</h4>
+              <div class="timer">Deep Work Phase</div>
+            </div>
+          </div>
+
+          <div class="glass-card hidden warm" id="card-cup">
+            <div class="card-icon pulse-orange">☕</div>
+            <div class="card-info">
+              <h4>Break Sequence</h4>
+              <p>Caffeine break suggested</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
